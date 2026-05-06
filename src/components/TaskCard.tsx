@@ -18,13 +18,13 @@ export default function TaskCard({
   return (
     <div className="max-w-xs overflow-hidden bg-white rounded-lg shadow-lg dark:bg-gray-800">
       <div className="px-4 py-2">
-        <h1
+        <h2
           className={`text-xl font-bold uppercase dark:text-white ${
             completed ? "line-through opacity-60" : "text-gray-800"
           }`}
         >
           {title}
-        </h1>
+        </h2>
         <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
           {description}
         </p>

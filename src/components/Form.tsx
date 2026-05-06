@@ -1,21 +1,25 @@
-import React, { useState } from "react";
-import "../App.css";
+import { useState } from "react";
 
 type FormProps = {
   onAddTask: (task: { title: string; description: string }) => void;
 };
 
 function Form({ onAddTask }: FormProps) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
+  // state para fields com onChange, + simples e pode ser unico
+  const [form, setForm] = useState({ title: "", description: "" });
+
+  // input changes
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const t = title.trim();
+    const t = form.title.trim();
     if (!t) return;
-    onAddTask({ title: t, description: description.trim() });
-    setTitle("");
-    setDescription("");
+    onAddTask({ title: t, description: form.description.trim() });
+    setForm({ title: "", description: "" });
   }
 
   return (
@@ -30,9 +34,10 @@ function Form({ onAddTask }: FormProps) {
             <label className="text-gray-700 dark:text-gray-200">Task</label>
             <input
               id="task"
+              name="title"
               type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              value={form.title}
+              onChange={handleChange}
               className="block w-full px-4 py-2 mt-2 text-gray-700 bg-white border border-gray-200 rounded-md dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring"
             />
           </div>
@@ -43,9 +48,10 @@ function Form({ onAddTask }: FormProps) {
             </label>
             <input
               id="description"
+              name="description"
               type="text"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              value={form.description}
+              onChange={handleChange}
               className="block w-full px-4 py-2 mt-2 text-gray-700 bg-white border border-gray-200 rounded-md dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600 focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 dark:focus:border-blue-300 focus:outline-none focus:ring"
             />
           </div>

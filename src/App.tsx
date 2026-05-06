@@ -1,5 +1,5 @@
 import "./App.css";
-import { useEffect, useState } from "react";
+import { useLocalStorageState } from "./hooks/useLocalStorage";
 import Form from "./components/Form";
 import TaskCard from "./components/TaskCard";
 import TasksView from "./components/TasksView";
@@ -18,34 +18,11 @@ type TaskInput = {
 };
 
 function App() {
-  // ler localstorage, renderizar tarefas inicialmente
-  const [tasks, setTasks] = useState<Task[]>(() => {
-    const saved = localStorage.getItem("tasks");
-    if (!saved) return [];
-    try {
-      const parsed = JSON.parse(saved);
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  });
-  //salvar no localstorage padrao
-  useEffect(() => {
-    try {
-      localStorage.setItem("tasks", JSON.stringify(tasks));
-    } catch {
-      // ignore
-    }
-  }, [tasks]);
+  // novo hook
+  const [tasks, setTasks] = useLocalStorageState<Task[]>("tasks", () => []);
 
   function addTask(input: TaskInput) {
-    const cryptoObj = (
-      globalThis as unknown as { crypto?: { randomUUID?: () => string } }
-    ).crypto;
-    const id =
-      cryptoObj && typeof cryptoObj.randomUUID === "function"
-        ? cryptoObj.randomUUID()
-        : Date.now().toString();
+    const id = crypto.randomUUID();
     const newTask: Task = {
       id,
       title: input.title,
@@ -79,7 +56,7 @@ function App() {
         </div>
       )}
 
-      <TasksView className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <TasksView>
         {tasks.map((task) => (
           <TaskCard
             key={task.id}
